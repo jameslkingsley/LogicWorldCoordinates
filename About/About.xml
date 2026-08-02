@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>Logic World Coordinates</Name>
+  <ModID>com.james.logicworldcoordinates</ModID>
+  <Author>James</Author>
+  <Version>0.1.0</Version>
+  <Description>
+    This is a Plugin Mod.
+    It requires BepInEx with the StationeersLaunchPad plugin.
+    See: https://github.com/StationeersLaunchPad/StationeersLaunchPad
+    Source code and issue tracker: [url=https://github.com/jameslkingsley/LogicWorldCoordinates]GitHub - Logic World Coordinates[/url]
+
+    [h1]Logic World Coordinates[/h1]
+    [i]Give every data-network device a precise place in the world.[/i]
+
+    Logic World Coordinates adds three readable IC10 values to every device on a data network:
+
+    [list]
+    [*][b]WorldPositionX[/b]
+    [*][b]WorldPositionY[/b]
+    [*][b]WorldPositionZ[/b]
+    [/list]
+
+    Values come directly from the authoritative world position Stationeers uses for simulation, saving, and multiplayer synchronization. They are not rounded by the mod.
+
+    [hr]
+
+    [h1]IC10 examples[/h1]
+
+    [b]Selected device:[/b]
+    l r0 d0 WorldPositionX
+    l r1 d0 WorldPositionY
+    l r2 d0 WorldPositionZ
+
+    [b]Named batch:[/b]
+    lbn r0 HASH("StructureGasSensor") HASH("Outside Sensor") WorldPositionX Average
+    lbn r1 HASH("StructureGasSensor") HASH("Outside Sensor") WorldPositionY Average
+    lbn r2 HASH("StructureGasSensor") HASH("Outside Sensor") WorldPositionZ Average
+
+    Direct, batch, named-batch, network-enumeration, and reference-ID reads are supported.
+
+    [hr]
+
+    [h1]Precision[/h1]
+
+    Stationeers stores device positions as 32-bit floating-point coordinates. IC10 receives that exact source value converted to a double, with no additional precision loss introduced by this mod. Precision naturally decreases with distance from the world origin, so programs should use tolerances instead of exact equality.
+
+    These coordinates describe the device placement pivot, not its physical bounds, connector position, or centre of mass.
+
+    [hr]
+
+    [h1]Compatibility[/h1]
+
+    The mod dynamically supports vanilla devices and Device-derived classes supplied by other mods. It has been designed and tested for use with LibConstruct, Modular Consoles Reloaded, and Logic Filter Bridge without requiring them as dependencies.
+
+    Native PositionX, PositionY, and PositionZ behavior is unchanged. Physical Logic Reader dropdowns and Stationpedia will not list the new virtual values; they are intended for IC10 programs.
+
+    The server and every connecting client must install the same version of this mod so IC10 programs compile consistently.
+  </Description>
+  <ChangeLog>
+    [h3]Version 0.1.0[/h3]
+    [list]
+    [*]Initial public release
+    [*]Added WorldPositionX, WorldPositionY, and WorldPositionZ IC10 reads
+    [*]Added direct, batch, named-batch, network-enumeration, and reference-ID support
+    [*]Added dynamic compatibility for modded Device subclasses
+    [*]Preserved native PositionX, PositionY, and PositionZ behavior
+    [/list]
+  </ChangeLog>
+  <WorkshopHandle>0</WorkshopHandle>
+  <IsBetaProgramMod>false</IsBetaProgramMod>
+  <Tags>
+    <Tag>StationeersLaunchPad</Tag>
+  </Tags>
+  <InGameDescription><![CDATA[<size="30"><color=#ffa500>Logic World Coordinates</color></size>
+
+This is a Plugin Mod requiring BepInEx and StationeersLaunchPad.
+Source code: https://github.com/jameslkingsley/LogicWorldCoordinates
+
+Every data-network device gains three precise IC10 read values:
+WorldPositionX
+WorldPositionY
+WorldPositionZ
+
+Direct, batch, named-batch, network-enumeration, and reference-ID reads are supported. Coordinates come from the authoritative Stationeers world position and are not rounded by the mod.
+
+Native PositionX/Y/Z behavior is unchanged. LibConstruct, Modular Consoles Reloaded, and Logic Filter Bridge are supported without being required dependencies.
+
+The server and every client must install the same mod version.]]></InGameDescription>
+</ModMetadata>

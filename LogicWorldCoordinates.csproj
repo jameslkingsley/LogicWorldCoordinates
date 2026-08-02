@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>LogicWorldCoordinates</AssemblyName>
+    <RootNamespace>LogicWorldCoordinates</RootNamespace>
+    <Version>0.1.0</Version>
+    <Authors>James</Authors>
+    <Description>Exposes precise device world coordinates to Stationeers IC10.</Description>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <StationeersPath Condition="'$(StationeersPath)' == ''">D:\SteamLibrary\steamapps\common\Stationeers</StationeersPath>
+    <ManagedPath>$(StationeersPath)\rocketstation_Data\Managed</ManagedPath>
+    <BepInExCorePath>$(StationeersPath)\BepInEx\core</BepInExCorePath>
+    <LaunchPadPath>$(StationeersPath)\BepInEx\plugins\StationeersLaunchPad</LaunchPadPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedPath)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(BepInExCorePath)\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCorePath)\0Harmony.dll" Private="false" />
+    <Reference Include="StationeersMods.Interface" HintPath="$(LaunchPadPath)\StationeersMods.Interface.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedPath)\UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CopyPluginToModRoot" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)" />
+    <!-- LaunchPad scans enabled mod directories recursively. Keep one loadable DLL. -->
+    <Delete Files="$(TargetPath);$(IntermediateOutputPath)$(TargetFileName)" />
+  </Target>
+</Project>
